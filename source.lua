@@ -1154,7 +1154,7 @@ function Sealz:CreateInputHandler(Frame: Frame, Signal: Signal, OwnerWindow)
 		ToggleFrame.BackgroundColor3 = Sealz.Theme.ItemBackground
 		ToggleFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		ToggleFrame.BorderSizePixel = 0
-		ToggleFrame.Size = UDim2.new(0, 35, 0, 21)
+		ToggleFrame.Size = UDim2.new(0, 48, 0, 26)
 		ToggleFrame.ZIndex = ZIndex + 17
 		UIStroke.Color = Sealz.Theme.Stroke
 		UIStroke.Transparency = 1
@@ -1167,8 +1167,8 @@ function Sealz:CreateInputHandler(Frame: Frame, Signal: Signal, OwnerWindow)
 		Box.BackgroundColor3 = arg.Default and Sealz.Theme.AccentColor or Sealz.Theme.ItemBackground2
 		Box.BorderColor3 = Color3.fromRGB(0, 0, 0)
 		Box.BorderSizePixel = 0
-		Box.Position = UDim2.new(arg.Default and 0.7 or 0.3, 0, 0.5, 0)
-		Box.Size = UDim2.new(0.62, 0, 0.62, 0)
+		Box.Position = UDim2.new(arg.Default and 0.72 or 0.28, 0, 0.5, 0)
+		Box.Size = UDim2.new(0.7, 0, 0.7, 0)
 		Box.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		Box.ZIndex = ZIndex + 18
 		UICorner_2.CornerRadius = UDim.new(1, 0)
@@ -1213,18 +1213,18 @@ function Sealz:CreateInputHandler(Frame: Frame, Signal: Signal, OwnerWindow)
 		local Switch = function(value)
 			Box:SetAttribute("NeverZenToggleActive", value and true or false)
 			Sealz:Tween(Box,ToggleTween,{
-				Position = UDim2.new(value and 0.7 or 0.3, 0, 0.5, 0),
+				Position = UDim2.new(value and 0.72 or 0.28, 0, 0.5, 0),
 				BackgroundColor3 = value and Sealz.Theme.AccentColor or Sealz.Theme.ItemBackground2
 			})
 		end;
 		-- hover: knob grows slightly while the toggle is off
 		ToggleFrame.MouseEnter:Connect(function()
 			if not arg.Default then
-				Sealz:Tween(Box,ToggleTween,{Size = UDim2.new(0.68, 0, 0.68, 0)})
+				Sealz:Tween(Box,ToggleTween,{Size = UDim2.new(0.76, 0, 0.76, 0)})
 			end
 		end)
 		ToggleFrame.MouseLeave:Connect(function()
-			Sealz:Tween(Box,ToggleTween,{Size = UDim2.new(0.62, 0, 0.62, 0)})
+			Sealz:Tween(Box,ToggleTween,{Size = UDim2.new(0.7, 0, 0.7, 0)})
 		end)
 		Switch(arg.Default);
 		Sealz:AddInput(ToggleFrame,function()
